@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Letter Love</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Dancing+Script:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .font-serif-body {
+            font-family: 'Lora', serif;
+        }
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); opacity: 0.1; }
+            50% { transform: translateY(-20px); opacity: 0.2; }
+        }
+        .animate-gentle-float {
+            animation: gentle-float 8s ease-in-out infinite;
+        }
+        @keyframes float-up {
+            from {
+                transform: translateY(100vh) scale(0);
+                opacity: 0.8;
+            }
+            to {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+        .heart-animation-container .heart {
+            position: absolute;
+            bottom: 0;
+            animation: float-up 10s linear infinite;
+        }
+        @keyframes drift-fade {
+            0% {
+                transform: translate(0, 0) scale(0.8);
+                opacity: 0;
+            }
+            25% {
+                opacity: 0.1;
+            }
+            75% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translate(var(--drift-x, 20px), var(--drift-y, -20px)) scale(1.2);
+                opacity: 0;
+            }
+        }
+        .animate-drift-fade {
+            animation: drift-fade 12s ease-in-out infinite;
+            position: absolute;
+            will-change: transform, opacity;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: currentColor; }
+        }
+        .typing-animation {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid;
+            animation: typing 3.5s steps(40, end) forwards, blink-caret .75s step-end infinite;
+        }
+        .letter-content > p {
+            overflow: hidden;
+            border-right: .15em solid;
+            width: 0;
+            animation: typing 3.5s steps(100, end) forwards, blink-caret .75s step-end infinite;
+            animation-play-state: paused;
+        }
+        @keyframes show-content { to { visibility: visible; } }
+        .letter-content.animate > h2 {
+            animation: show-content 0s forwards;
+            animation-delay: 0s;
+        }
+        .letter-content.animate > div > p:nth-child(1) {
+            animation-delay: 1s;
+            animation-play-state: running;
+        }
+        .letter-content.animate > div > p:nth-child(2) {
+            animation-delay: 5s; 
+            animation-play-state: running;
+        }
+        .letter-content.animate > div > p:nth-child(3) {
+            animation-delay: 9s;
+            animation-play-state: running;
+        }
+        .letter-content.animate > div.text-right {
+             animation: show-content 0s forwards;
+             animation-delay: 13s;
+        }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ee2b6c",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221016",
+              "content-light": "#ffffff",
+              "content-dark": "#2a151d",
+              "text-light": "#333333",
+              "text-dark": "#f8f6f6",
+              "accent-light": "#e6b4b4",
+              "accent-dark": "#ee2b6c",
+              "border-light": "#e5e7eb",
+              "border-dark": "#48232f",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+
+    <style>
+.typing {
+  border-right: 2px solid #ffffff50;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+</style>
+
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col items-center overflow-hidden p-4 sm:p-6 md:p-8">
+<div class="absolute inset-0 -z-0">
+<span class="material-symbols-outlined animate-drift-fade text-accent-light dark:text-primary/10 text-6xl" style="top: 15%; left: 10%; animation-delay: 0s; --drift-x: 30px; --drift-y: -40px;">favorite</span>
+<span class="material-symbols-outlined animate-drift-fade text-accent-light dark:text-primary/10 text-4xl" style="top: 25%; left: 80%; animation-delay: -4s; --drift-x: -25px; --drift-y: 20px;">favorite</span>
+<span class="material-symbols-outlined animate-drift-fade text-accent-light dark:text-primary/10 text-5xl" style="top: 50%; left: 5%; animation-delay: -8s; --drift-x: 20px; --drift-y: -35px;">favorite</span>
+<span class="material-symbols-outlined animate-drift-fade text-accent-light dark:text-primary/10 text-3xl" style="top: 70%; left: 30%; animation-delay: -2s; --drift-x: -30px; --drift-y: -25px;">favorite</span>
+<span class="material-symbols-outlined animate-drift-fade text-accent-light dark:text-primary/10 text-6xl" style="top: 85%; left: 90%; animation-delay: -6s; --drift-x: -40px; --drift-y: 20px;">favorite</span>
+<span class="material-symbols-outlined animate-drift-fade text-accent-light dark:text-primary/10 text-5xl" style="top: 60%; left: 65%; animation-delay: -10s; --drift-x: 35px; --drift-y: -30px;">favorite</span>
+</div>
+<div class="absolute inset-0 -z-0 overflow-hidden heart-animation-container">
+<div class="heart" style="left: 10%; animation-delay: 0s; transform: scale(0.6);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 20%; animation-delay: 2s; transform: scale(0.4);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 30%; animation-delay: 4s; transform: scale(0.7);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 40%; animation-delay: 1s; transform: scale(0.5);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 50%; animation-delay: 3s; transform: scale(0.6);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 60%; animation-delay: 5s; transform: scale(0.4);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 70%; animation-delay: 1.5s; transform: scale(0.8);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 80%; animation-delay: 6s; transform: scale(0.5);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+<div class="heart" style="left: 90%; animation-delay: 2.5s; transform: scale(0.7);"><span class="material-symbols-outlined text-primary/70">favorite</span></div>
+</div>
+<div class="absolute top-1/4 right-1/4 -z-0 animate-gentle-float text-accent-light dark:text-primary/30">
+<svg class="size-48 md:size-64" fill="currentColor" height="200" viewBox="0 0 24 24" width="200" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+</div>
+<div class="relative z-10 flex h-full w-full max-w-4xl flex-col">
+<header class="flex w-full items-center justify-between border-b border-solid border-border-light dark:border-border-dark px-4 py-3 sm:px-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">favorite</span>
+<h1 class="text-xl font-bold leading-tight tracking-[-0.015em]">Letter Love</h1>
+</div>
+<button class="flex items-center gap-2 rounded-lg bg-background-light dark:bg-content-dark px-4 py-2 text-sm font-semibold transition-colors hover:bg-gray-100 dark:hover:bg-opacity-80 border border-border-light dark:border-border-dark">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+                Back
+            </button>
+</header>
+<main class="mt-8 flex-1">
+<div class="flex flex-col gap-8">
+<div class="text-center mb-8 md:mb-12">
+<h1 class="text-left text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-text-light dark:text-text-dark">
+    A Message For You
+</h1>
+</div>
+<div class="w-full">
+<div class="mx-auto max-w-xl rounded-xl bg-content-light dark:bg-content-dark p-4 shadow-lg">
+<div class="flex items-center space-x-4">
+<img alt="Album Art for 'Perfect'" class="h-16 w-16 rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzkuvrui7JhUDQ8N-v5ssa6OR04Wa5iRIUEu588WfmC3Jw4WcbWBWh14As5xp7_8N3MWy428eM54qHaJhJFbNLq69VzAlXxQlYvK-9JwC9UEuw0IMxeIcQY3N8Qemy1jwM5-Q5G_gG-FCIxiJB7TqLnjI40g9zGailRPjjrMq9lkvkmdnEdE2T1kMOiEGP4btqwDJoEq1S1Ryc6BAvxc7hqcAV9MuMQSOgjWneZcRR_xSu3KEeNsJ4kuCj0pxS5Fbn44feeRBlu9N0"/>
+<div>
+<h3 class="font-bold text-text-light dark:text-text-dark">Pesan Terakhir</h3>
+<p class="text-sm text-text-light/70 dark:text-text-dark/70">Lyodra Ginting</p>
+</div>
+</div>
+<div class="mt-4">
+<div class="h-1 w-full rounded-full bg-border-light dark:bg-border-dark">
+<div id="progressBar" class="h-1 w-0 rounded-full bg-primary"></div>
+</div>
+<div class="mt-1 flex justify-between text-xs text-text-light/60 dark:text-text-dark/60">
+<span id="currentTime">0:00</span>
+<span id="duration">0:00</span>
+
+</div>
+</div>
+<div class="mt-2 flex items-center justify-center space-x-6 text-text-light dark:text-text-dark">
+<button id="nextBtn" class="transition-colors hover:text-primary">
+    <span class="material-symbols-outlined text-3xl">skip_next</span>
+</button>
+
+</button>
+
+</button>
+
+</button>
+<button id="playPauseBtn" class="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white transition-transform hover:scale-105">
+    <span id="playPauseIcon" class="material-symbols-outlined text-4xl">play_arrow</span>
+</button>
+
+</button>
+
+</button>
+
+</button>
+<button id="nextBtn" class="transition-colors hover:text-primary">
+    <span class="material-symbols-outlined text-3xl">skip_next</span>
+</button>
+
+</button>
+
+
+</button>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-border-light dark:border-border-dark pt-3">
+<div class="flex items-center space-x-2">
+<svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.36 12.36c-.4.27-.87.35-1.32.24-2.18-.54-4.52-1.34-5.22-1.57-.46-.15-.92.17-1.07.64-.15.46.17.92.64 1.07 1.05.33 3.67 1.25 6.05 1.87.58.15 1.22-.16 1.37-.74.15-.58-.16-1.22-.74-1.37zm1.2-2.73c-.5-.33-1.08-.43-1.63-.29-2.6.66-4.9.96-6.1.6-2.1-.63-2.58-2.6-1.95-4.7.63-2.1 2.6-2.58 4.7-1.95 1.13.34 2.38.25 3.53-.25.68-.3 1.45.03 1.75.7.3.68-.03 1.45-.7 1.75-1.12.5-2.5.6-3.75.25-.9-.27-1.55.15-1.82 1.05-.27.9.15 1.55 1.05 1.82 1.5.45 4.05.15 6.9-.6.6-.15 1.28.16 1.43.76.15.6-.16 1.28-.76 1.43z"></path></svg>
+<p class="text-sm font-semibold">Playing from "Our Playlist"</p>
+</div>
+<audio id="audioPlayer" src="./audio/Pesan terakhir - lyodra ( slowed & reverb lyric ngesad ).mp3"></audio>
+
+<button class="text-text-light/70 dark:text-text-dark/70 transition-colors hover:text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+<div class="w-full">
+<div class="mx-auto max-w-3xl rounded-xl bg-content-light dark:bg-content-dark shadow-lg">
+<div class="p-8 sm:p-12 md:p-16 letter-content animate" x-data="{}" x-intersect:enter="$el.classList.add('animate')">
+<h2 class="font-serif-body text-3xl font-medium leading-tight text-text-light dark:text-text-dark invisible">Hallo Febbyana,</h2>
+<div class="mt-8 space-y-5 font-serif-body text-base font-normal leading-relaxed text-text-light/80 dark:text-text-dark/80">
+<p class="letter-content">Semoga surat ini sampai kepadamu dalam keadaan baik, terbungkus hangatnya ribuan matahari, seperti kehangatan yang kau bawa ke dalam hidupku setiap hari. Kata-kata seringkali terasa tak cukup ketika aku mencoba menggambarkan kedalaman perasaanku kepadamu, tetapi aku harus berusaha berhenti.</p>
+<p class="letter-content">Sejak pertama kali kita bertemu, aku merasakan ikatan yang tak terjelaskan. ada perasaan yang tidak bisa saya kendalikan, tawamu adalah melodi termanis, senyummu adalah fajar yang paling cerah, dan kebaikanmu adalah hujan lembut yang menyuburkan segala sesuatu yang disentuhnya.</p>
+<p class="letter-content">Walaupun sebentar terimakasih sudah pernah ada dan bersamamu, setiap momen adalah harta karun, setiap tantangan terasa tak tertahankan, dan setiap mimpi terasa dalam jangkauan. Semoga yang kamu temukan sekarang cinta nya lebih besar dari kamu . Terima kasih telah menjadi dirimu sendiri, telah berbagi isi hatimu denganku</p>
+<p class="letter-content">Untuk terakhir kali aku menulis tentangmu. Maaf atas semua hal yang mungkin membuatmu kecewa. Mungkin aku memang bukan manusia yang baik, jika ada cerita tentangku yang membuatmu memandangku dengan cara yang berubah. Tak apa, aku menerima semua cerita buruk tentangku. </p>
+<p class="letter-content"> "DI KEHIDUPAN INI YANG TERUS BERJALAN, SELAMAT MERINDUKAN HAL-HAL YANG TIDAK BISA TERULANG" </p>
+
+</div>
+<div class="mt-12 text-right invisible">
+<p class="font-serif-body text-lg italic text-text-light/70 dark:text-text-dark/70">With all my love,</p>
+<p class="font-script text-4xl text-accent-light dark:text-primary mt-2">Bayu Setiawan</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script defer="" src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<script>
+function typeWriter(element, speed = 40) {
+  const text = element.innerText;
+  element.innerText = "";
+  let i = 0;
+
+  function type() {
+    if (i < text.length) {
+      element.innerText += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+
+  type();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const paragraphs = document.querySelectorAll(".letter-content");
+  paragraphs.forEach((p, index) => {
+    setTimeout(() => {
+      p.classList.add("typing");
+      typeWriter(p, 120); // semakin besar angka → makin lambat
+    }, index * 2000); // jeda antar paragraf
+  });
+});
+</script>
+
+
+<div class="mt-8 space-y-5 font-serif-body text-base font-normal leading-relaxed text-text-light/80 dark:text-text-dark/80">
+    <p class="letter-content"></p>
+    <p class="letter-content"></p>
+    <p class="letter-content"></p>
+</div>
+<script>
+const audio = new Audio("./audio/Pesan terakhir - lyodra ( slowed & reverb lyric ngesad ).mp3");
+// Ganti "perfect.mp3" ke file musik kamu
+
+// Element
+const playPauseBtn = document.getElementById("playPauseBtn");
+const playPauseIcon = document.getElementById("playPauseIcon");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const progressBar = document.getElementById("progressBar");
+const currentTimeEl = document.getElementById("currentTime");
+const durationEl = document.getElementById("duration");
+
+// Format waktu MM:SS
+function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+// Play - Pause
+playPauseBtn.addEventListener("click", () => {
+    if (audio.paused) {
+        audio.play();
+        playPauseIcon.textContent = "pause";
+    } else {
+        audio.pause();
+        playPauseIcon.textContent = "play_arrow";
+    }
+});
+
+// Ketika lagu siap dimainkan
+audio.addEventListener("loadedmetadata", () => {
+    durationEl.textContent = formatTime(audio.duration);
+});
+
+// Update progress bar
+audio.addEventListener("timeupdate", () => {
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    const progress = (audio.currentTime / audio.duration) * 100;
+    progressBar.style.width = progress + "%";
+});
+
+// Prev & Next (kalau kamu punya playlist, isi nanti)
+prevBtn.addEventListener("click", () => {
+    alert("Prev pressed — nanti bisa dihubungkan ke playlist.");
+});
+
+nextBtn.addEventListener("click", () => {
+    alert("Next pressed — nanti bisa dihubungkan ke playlist.");
+});
+</script>
+
+</body></html>
